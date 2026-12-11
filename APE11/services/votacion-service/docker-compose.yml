@@ -1,0 +1,159 @@
+x-votacion-env: &votacion-env
+  SERVER_PORT: 8082
+  POSTGRES_HOST: postgres-votacion
+  POSTGRES_PORT: 5432
+  POSTGRES_DB: votaciondb
+  POSTGRES_USER: ${POSTGRES_USER}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: 5672
+  RABBITMQ_USER: ${RABBITMQ_USER}
+  RABBITMQ_PASS: ${RABBITMQ_PASS}
+  JWT_SECRET: ${JWT_SECRET:?Configura JWT_SECRET en el archivo .env}
+  BFT_NODO_1_URL: http://votacion-nodo-1:8082
+  BFT_NODO_2_URL: http://votacion-nodo-2:8082
+  BFT_NODO_3_URL: http://votacion-nodo-3:8082
+  BFT_NODO_4_URL: http://votacion-nodo-4:8082
+
+services:
+  postgres-votacion:
+    image: postgres:16
+    container_name: votacion-postgres-votacion
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: votaciondb
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d votaciondb']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - postgres_votacion_data:/var/lib/postgresql/data
+    networks:
+      - votacion-network
+
+  # ---------------------------------------------------------------------------
+  # 4 réplicas de votacion-service para la simulación BFT.
+  # Puerto host 8091-8094 -> puerto interno 8082.
+  # La comunicación directa entre réplicas usa los nombres de servicio.
+  # ---------------------------------------------------------------------------
+  votacion-nodo-1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: votacion/votacion-service:0.0.1-SNAPSHOT
+    container_name: votacion-nodo-1
+    ports:
+      - "8091:8082"
+    environment:
+      <<: *votacion-env
+      BFT_NODE_ID: 1
+      SPRING_FLYWAY_ENABLED: "true"
+    depends_on:
+      postgres-votacion:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8082/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 25s
+    networks:
+      - votacion-network
+
+  votacion-nodo-2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: votacion/votacion-service:0.0.1-SNAPSHOT
+    container_name: votacion-nodo-2
+    ports:
+      - "8092:8082"
+    environment:
+      <<: *votacion-env
+      BFT_NODE_ID: 2
+      SPRING_FLYWAY_ENABLED: "false"
+    depends_on:
+      postgres-votacion:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      votacion-nodo-1:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8082/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 25s
+    networks:
+      - votacion-network
+
+  votacion-nodo-3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: votacion/votacion-service:0.0.1-SNAPSHOT
+    container_name: votacion-nodo-3
+    ports:
+      - "8093:8082"
+    environment:
+      <<: *votacion-env
+      BFT_NODE_ID: 3
+      SPRING_FLYWAY_ENABLED: "false"
+    depends_on:
+      postgres-votacion:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      votacion-nodo-1:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8082/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 25s
+    networks:
+      - votacion-network
+
+  votacion-nodo-4:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: votacion/votacion-service:0.0.1-SNAPSHOT
+    container_name: votacion-nodo-4
+    ports:
+      - "8094:8082"
+    environment:
+      <<: *votacion-env
+      BFT_NODE_ID: 4
+      SPRING_FLYWAY_ENABLED: "false"
+    depends_on:
+      postgres-votacion:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      votacion-nodo-1:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8082/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 25s
+    networks:
+      - votacion-network
+
+networks:
+  votacion-network:
+    external: true
+    name: votacion-network
+
+volumes:
+  postgres_votacion_data:

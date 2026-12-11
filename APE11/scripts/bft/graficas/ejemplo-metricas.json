@@ -1,0 +1,49 @@
+{
+  "totalRondas": 3,
+  "aprobadas": 2,
+  "rechazadas": 0,
+  "sinConsenso": 1,
+  "promedioInconsistencias": 1.0,
+  "promedioF": 1.0,
+  "promedioDuracionMs": 42,
+  "fActual": 0,
+  "seguridadActual": true,
+  "porNodo": [
+    { "nodo": 1, "votos": 12, "inconsistencias": 0 },
+    { "nodo": 2, "votos": 9, "inconsistencias": 1 },
+    { "nodo": 3, "votos": 9, "inconsistencias": 1 },
+    { "nodo": 4, "votos": 12, "inconsistencias": 0 }
+  ],
+  "historial": [
+    {
+      "numero": 1,
+      "estado": "APROBADA",
+      "bizantinosDeclarados": 0,
+      "f": 0,
+      "inconsistencias": 0,
+      "aprobaciones": 4,
+      "rechazos": 0,
+      "finalizadaEn": "2026-12-10T20:00:00Z"
+    },
+    {
+      "numero": 2,
+      "estado": "APROBADA",
+      "bizantinosDeclarados": 1,
+      "f": 1,
+      "inconsistencias": 1,
+      "aprobaciones": 3,
+      "rechazos": 1,
+      "finalizadaEn": "2026-12-10T20:00:01Z"
+    },
+    {
+      "numero": 3,
+      "estado": "SIN_CONSENSO",
+      "bizantinosDeclarados": 2,
+      "f": 2,
+      "inconsistencias": 2,
+      "aprobaciones": 2,
+      "rechazos": 2,
+      "finalizadaEn": "2026-12-10T20:00:02Z"
+    }
+  ]
+}

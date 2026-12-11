@@ -1,0 +1,40 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: votacion-service
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5435}/${POSTGRES_DB:votaciondb}
+    username: ${POSTGRES_USER:admin}
+    password: ${POSTGRES_PASSWORD:admin}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASS:guest}
+
+jwt:
+  secret: ${JWT_SECRET:mySecretKeyForJwtSigning12345678901234567890}
+
+# Simulación BFT: 4 réplicas de votacion-service.
+# En Docker cada nodo usa los nombres de servicio; en local se usan los puertos host.
+bft:
+  node-id: ${BFT_NODE_ID:1}
+  heartbeat-interval-ms: ${BFT_HEARTBEAT_MS:3000}
+  connect-timeout-ms: ${BFT_CONNECT_TIMEOUT_MS:1500}
+  read-timeout-ms: ${BFT_READ_TIMEOUT_MS:15000}
+  history-limit: ${BFT_HISTORY_LIMIT:50}
+  peers:
+    1: ${BFT_NODO_1_URL:http://localhost:8091}
+    2: ${BFT_NODO_2_URL:http://localhost:8092}
+    3: ${BFT_NODO_3_URL:http://localhost:8093}
+    4: ${BFT_NODO_4_URL:http://localhost:8094}
