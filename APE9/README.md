@@ -7,7 +7,7 @@ Simulación de tres algoritmos clásicos de exclusión mutua distribuida mediant
 ### Con Docker (recomendado, requiere Docker)
 
 ```bash
-cd Practica9
+cd APE9
 ./run.sh
 ```
 
@@ -16,7 +16,7 @@ El script construye la imagen y ejecuta el programa en modo interactivo. Cuando 
 También puedes ejecutarlo manualmente:
 
 ```bash
-cd Practica9
+cd APE9
 docker compose build
 docker compose run --rm app
 ```
@@ -26,7 +26,7 @@ docker compose run --rm app
 El programa solo usa la biblioteca estándar de Python, por lo que no es necesario instalar dependencias:
 
 ```bash
-cd Practica9
+cd APE9
 python3 lab_mutual_exclusion/algoritmos_exclusion.py
 ```
 
@@ -35,7 +35,7 @@ Selecciona el algoritmo en el menú (`1`, `2` o `3`). Los tiempos de espera y la
 ## Estructura
 
 ```text
-Practica9/
+APE9
 ├── lab_mutual_exclusion/
 │   └── algoritmos_exclusion.py   # Simulación de los tres algoritmos
 ├── Dockerfile
