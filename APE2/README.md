@@ -18,7 +18,7 @@ Para detener el servidor: `docker compose down`.
 Primero entra al directorio del proyecto (donde está este README):
 
 ```bash
-cd Practica2
+cd APE2
 ```
 
 Terminal 1 (servidor):
@@ -36,7 +36,7 @@ python3 cliente/cliente.py
 ## Estructura
 
 ```
-Practica2/
+APE2/
 ├── servidor/servidor.py      # Servicio activo
 ├── cliente/cliente.py        # Cliente
 ├── compartido/               # Carpeta de comunicación (fuera de ambos)
