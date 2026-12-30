@@ -41,7 +41,6 @@ Practica9/
 ├── Dockerfile
 ├── docker-compose.yml
 ├── run.sh
-├── .dockerignore
 └── README.md
 ```
 
