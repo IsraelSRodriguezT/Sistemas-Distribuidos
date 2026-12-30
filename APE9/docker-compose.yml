@@ -1,0 +1,6 @@
+services:
+  app:
+    build: .
+    image: practica9-sd
+    stdin_open: true
+    tty: true
