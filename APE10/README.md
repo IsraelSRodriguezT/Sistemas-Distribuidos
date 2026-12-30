@@ -7,7 +7,7 @@ Simulación en Java del algoritmo Bully para elegir un nuevo coordinador cuando 
 ### Con Docker (recomendado, requiere Docker)
 
 ```bash
-cd Practica10
+cd APE10
 ./run.sh
 ```
 
@@ -16,7 +16,7 @@ Construye la imagen y ejecuta la simulación completa en la terminal. No requier
 También puedes ejecutarlo manualmente:
 
 ```bash
-cd Practica10
+cd APE10
 docker compose build
 docker compose run --rm app
 ```
@@ -24,7 +24,7 @@ docker compose run --rm app
 ### Sin Docker (requiere JDK 17 o superior)
 
 ```bash
-cd Practica10
+cd APE10
 mkdir -p out
 javac -d out Practica_Bully/SimulacionBully.java
 java -cp out SimulacionBully
@@ -33,7 +33,7 @@ java -cp out SimulacionBully
 ## Estructura
 
 ```text
-Practica10/
+APE10
 ├── Practica_Bully/
 │   └── SimulacionBully.java   # Simulación del algoritmo Bully
 ├── Dockerfile
