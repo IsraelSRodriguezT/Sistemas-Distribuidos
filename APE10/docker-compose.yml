@@ -1,0 +1,5 @@
+services:
+  app:
+    build: .
+    image: practica10-sd
+    command: java -cp /app/clases SimulacionBully
